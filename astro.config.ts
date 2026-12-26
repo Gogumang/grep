@@ -16,9 +16,12 @@ import pagefind from 'astro-pagefind'
  * 도메인이어야 한다 — vercel.app 주소로 두면 서비스 도메인이 스스로 "정본은 저기"라고
  * canonical을 넘기고, sitemap도 남의 도메인 URL만 나열한다. 그러면 Search Console이
  * 속성 밖 URL이라며 사이트맵을 받지 않는다(실제로 이 상태로 색인이 0건이었다).
+ *
+ * 지금은 grep.gogumang.com 의 DNS 가 조회되지 않아 vercel.app 이 실제 서비스 주소다.
+ * 서비스 도메인을 다시 붙이면 여기도 그 도메인으로 되돌려야 한다.
  */
 export default defineConfig({
-  site: 'https://grep.gogumang.com',
+  site: 'https://grep-alpha.vercel.app',
   adapter: vercel(),
   integrations: [react(), pagefind()],
   vite: {
